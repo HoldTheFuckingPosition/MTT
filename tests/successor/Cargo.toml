@@ -1,0 +1,24 @@
+[package]
+name = "mtt-successor-fixture"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "mtt_successor_fixture"
+crate-type = ["cdylib","lib"]
+
+[features]
+default = []
+no-entrypoint = []
+cpi = ["no-entrypoint"]
+no-idl = []
+no-log-ix-name = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+idl-build = ["anchor-lang/idl-build", "mtt-core/idl-build"]
+
+[dependencies]
+anchor-lang.workspace = true
+mtt-core = { path = "../../programs/mtt-core", features = ["cpi"] }

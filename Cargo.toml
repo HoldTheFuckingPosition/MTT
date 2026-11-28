@@ -1,0 +1,16 @@
+[workspace]
+members = ["programs/mtt-core", "programs/mtt-verifier", "tests/successor"]
+resolver = "2"
+
+[workspace.dependencies]
+anchor-lang = { version = "=0.32.1", features = ["init-if-needed"] }
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+strip = "debuginfo"

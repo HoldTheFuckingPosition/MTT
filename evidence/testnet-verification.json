@@ -1,0 +1,46 @@
+{
+  "cluster": "testnet",
+  "genesis": "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3zQawwpjk2NsNY",
+  "commitment": "finalized",
+  "observed_slot": 470229603,
+  "programs": {
+    "core": {
+      "program": "3RBaUfNigZwCWmGd6TAbaXLn3dW9iGKdxNua9swTU2gh",
+      "installation": {
+        "signature": "ysAJZxEXdF1Tbqkx5e3gPZAnio3L5jfn8PsKGZzdK6gN58oiyKobP2396HQW2vkXPEgpQ1Zxe6xK8aWNPvPebDz",
+        "slot": 470191360,
+        "block_time_utc": "2026-11-28T20:36:20+00:00",
+        "signatures_verified": 3
+      },
+      "active": {
+        "programdata": "B2DSRGjYhTSM3jQ4T2dcM9mdh7e7NoGvpbfEoj6x5nuz",
+        "authority": "2iMUp82hapeAyGVjSJmhXKeKY8Haq9ge8xvyaCFQqKSM",
+        "slot": 470191360,
+        "elf_bytes": 436016,
+        "elf_sha256": "f91d8bbea5384235a9386d988184ab9b06fa62582a8a0010c90e7083bfebddd1",
+        "zero_padding_bytes": 0,
+        "allocated_payload_sha256": "f91d8bbea5384235a9386d988184ab9b06fa62582a8a0010c90e7083bfebddd1",
+        "local_elf_matches": true
+      }
+    },
+    "verifier": {
+      "program": "HX4oku4EmehVdwRK1kyGT8C9M45We8i4GCwDyZJ8UYEs",
+      "installation": {
+        "signature": "4jWgBAzAEZ6zugpGW8hnKPxfTwe8Drdd6pwK6rEYfbEqcmikFFERpKthBKTFq1hkUPfmbYkc3PbF2HFQgMg8Agyi",
+        "slot": 470187050,
+        "block_time_utc": "2026-11-28T20:20:50+00:00",
+        "signatures_verified": 2
+      },
+      "active": {
+        "programdata": "2Ch8ZBkPhh2CGrVxRnmbtfQYKtMSkQSpvJcLu16yiPkM",
+        "authority": "BjiUDoKExqm55Cbd64BvEP63HV9hT49HqgncPdFCn3Vj",
+        "slot": 470187050,
+        "elf_bytes": 179688,
+        "elf_sha256": "d5da423a626a26e379702d72fc4adf58798e97416d428842498918b424b2252c",
+        "zero_padding_bytes": 32,
+        "allocated_payload_sha256": "8389e522e5632d89799248cbcfcb3993e06ceef027cfd38aea266ba654f79379",
+        "local_elf_matches": true
+      }
+    }
+  }
+}

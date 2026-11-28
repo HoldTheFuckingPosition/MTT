@@ -1,0 +1,24 @@
+[
+  {
+    "artifact": "core",
+    "program": "3RBaUfNigZwCWmGd6TAbaXLn3dW9iGKdxNua9swTU2gh",
+    "programdata": "B2DSRGjYhTSM3jQ4T2dcM9mdh7e7NoGvpbfEoj6x5nuz",
+    "authority": "2iMUp82hapeAyGVjSJmhXKeKY8Haq9ge8xvyaCFQqKSM",
+    "elf_sha256": "f91d8bbea5384235a9386d988184ab9b06fa62582a8a0010c90e7083bfebddd1",
+    "elf_bytes": 436016,
+    "allocated_payload_bytes": 436016,
+    "deployment_slot": 470191360,
+    "signature": "ysAJZxEXdF1Tbqkx5e3gPZAnio3L5jfn8PsKGZzdK6gN58oiyKobP2396HQW2vkXPEgpQ1Zxe6xK8aWNPvPebDz"
+  },
+  {
+    "artifact": "verifier",
+    "program": "HX4oku4EmehVdwRK1kyGT8C9M45We8i4GCwDyZJ8UYEs",
+    "programdata": "2Ch8ZBkPhh2CGrVxRnmbtfQYKtMSkQSpvJcLu16yiPkM",
+    "authority": "BjiUDoKExqm55Cbd64BvEP63HV9hT49HqgncPdFCn3Vj",
+    "elf_sha256": "d5da423a626a26e379702d72fc4adf58798e97416d428842498918b424b2252c",
+    "elf_bytes": 179688,
+    "allocated_payload_bytes": 179720,
+    "deployment_slot": 470187050,
+    "signature": "4jWgBAzAEZ6zugpGW8hnKPxfTwe8Drdd6pwK6rEYfbEqcmikFFERpKthBKTFq1hkUPfmbYkc3PbF2HFQgMg8Agyi"
+  }
+]

@@ -1,0 +1,323 @@
+{
+  "cluster": "testnet",
+  "commitment": "finalized",
+  "units": "lamports unless stated",
+  "round": "1",
+  "incoming_contribution": {
+    "lamports": 30000000,
+    "transaction": "https://explorer.solana.com/tx/3KL2xD5xFoirsPuWeCYXjuM5ZRrZGA1bFyy29JzGAomZSdwYhprrio9CFwW4LZJ7JyX6fsJnJ6Rtee7dSMkzCsLA?cluster=testnet",
+    "sync": "https://explorer.solana.com/tx/3vdRM3NaJaDR17zU7vgZUjzyCaV4KxGvTfo1VDhWMM3Jv3t75durjnJuyvkGNrupdzqDKd9b8ddy21kwyn2K1G9N?cluster=testnet",
+    "opening": "https://explorer.solana.com/tx/4ksEcD3wFrWCq4ZJArQ9YJSAaxtnabeJQkrNLZxd5hnffLDnzGXiQNun14KE2GpnXucHkU3XDe6k8o1eA1Zeu2JN?cluster=testnet",
+    "seed_lamports": "10000000"
+  },
+  "purchases": [
+    {
+      "slot": 470191468,
+      "signature": "4cPzPuez2C57dai3RyrRdfkpTzyKqUwcSxkjbeDoDNtyW4mW7qJqtgss5tGHTFwhbRhUg9RC6EVvLp828Anp5Nf6",
+      "count": "1",
+      "cost": "60000",
+      "split": {
+        "rewards": "0",
+        "jackpot": "48000",
+        "affiliate": "0",
+        "team": "6000",
+        "piv1": "2700",
+        "pivGlobal": "2700",
+        "funding": "600"
+      },
+      "networkFee": "5000",
+      "positionDeposit": "659200"
+    },
+    {
+      "slot": 470191477,
+      "signature": "5ZqsmeQifq7EAFxY5FTWu4JwNiBSPFRvXWpgnYYMS4r9AeXQoYGBvR169YoJANA2Vc6rCbmKFYSGXaQuAkLzfLfe",
+      "count": "2",
+      "cost": "120000",
+      "split": {
+        "rewards": "48000",
+        "jackpot": "48000",
+        "affiliate": "6000",
+        "team": "6000",
+        "piv1": "5400",
+        "pivGlobal": "5400",
+        "funding": "1200"
+      },
+      "networkFee": "5000",
+      "positionDeposit": "659200"
+    },
+    {
+      "slot": 470191487,
+      "signature": "2tMUiiS1KkoLLmciqmWzjmJcq5tUmpe6yXQkY7itmWn8EbgCpFcZtbeWDtVW26NK4DVLSMbF7L2efYiG28Gz51rW",
+      "count": "1",
+      "cost": "60000",
+      "split": {
+        "rewards": "24000",
+        "jackpot": "24000",
+        "affiliate": "0",
+        "team": "6000",
+        "piv1": "2700",
+        "pivGlobal": "2700",
+        "funding": "600"
+      },
+      "networkFee": "5000",
+      "positionDeposit": "0"
+    }
+  ],
+  "share_claims": [
+    {
+      "slot": 470191507,
+      "signature": "2rhfGEGiREwSHYZ1engKU4Dq8KpBNyqPL5yVBchxyiaoucikDY1oC2Su5fe6zGFLp6EL4ZRYShCeqAMGqWyHRzzZ",
+      "lamports": "56000",
+      "fee": "5000"
+    },
+    {
+      "slot": 470191532,
+      "signature": "2YERwbswWF5T5j5g2zDfqXSXb2d1CkMAHxU1UjBpotbdULNnk1gatVNcdx8PvJZdpSEZnoLnbsGGeMQ91VyajhWo",
+      "lamports": "16000",
+      "fee": "5000"
+    }
+  ],
+  "clock_probes": {
+    "ordinary": {
+      "window_ns": "12000000000",
+      "start": {
+        "slot": 470192315,
+        "signature": "2HAada6QJz3uZwYNTwLYCvod29mahk2ZDqs7eqp9RuwQFCMwgwKwKPQWp2cba3H4DafGqRRXRbhoKw8WeD36SWJY",
+        "executionNs": "1795898386868389692",
+        "deadlineNs": "1795898398868389692"
+      },
+      "samples": [
+        {
+          "action": 2,
+          "slot": 470192339,
+          "signature": "hos8jrw3Eg8QLA9au49yNxXb7fLGgNj8MhZEEtky8GhiQupma3nmkXu7bKoZNs3ppJ1mLr7wy3gKukxCeAXUgPT",
+          "accepted": true,
+          "executionNs": "1795898391575471863",
+          "deadlineNs": "1795898398868389692",
+          "intendedSendOffsetMs": -8300
+        },
+        {
+          "action": 3,
+          "slot": 470192349,
+          "signature": "557iunXtngchEeztQMfkZcb94kAH76QBsxed9X55J8kcN2F3BnzekLC873SAchGNpNqoDDAVhLUmtgmLNxmvZyEa",
+          "accepted": false,
+          "executionNs": "1795898393813214346",
+          "deadlineNs": "1795898398868389692",
+          "intendedSendOffsetMs": -6200
+        },
+        {
+          "action": 2,
+          "slot": 470192368,
+          "signature": "5Wrgapoe9zz1oNjEDJLrH9EF2sGnL1rzfXAkF9GiFNUFSjCsbbcvWBtuvuiHMRQbhVqZr2KazyYWR3oafNvHYCQ9",
+          "accepted": true,
+          "executionNs": "1795898397831682261",
+          "deadlineNs": "1795898398868389692",
+          "intendedSendOffsetMs": -2100
+        },
+        {
+          "action": 2,
+          "slot": 470192375,
+          "signature": "5NRD4ZWcGjAm23YULRxq2WeSv6Kn2jSoeVApUk6bntCnngBciAHvtchdGRJbBdppKDhMwZqJoZPUfkZ8AN34FesR",
+          "accepted": false,
+          "executionNs": "1795898399373900477",
+          "deadlineNs": "1795898398868389692",
+          "intendedSendOffsetMs": -650
+        },
+        {
+          "action": 3,
+          "slot": 470192379,
+          "signature": "2LC3w7pGvjrWaTWjuGBPwmHq6AYB2MRVNtikwWkujN68GJ7DoteoFJKDmcdA9JhxR3mhzpEkMo5xKLhQypviRM1E",
+          "accepted": true,
+          "executionNs": "1795898400267467509",
+          "deadlineNs": "1795898398868389692",
+          "intendedSendOffsetMs": 180
+        },
+        {
+          "action": 2,
+          "slot": 470192384,
+          "signature": "Z3oNRseRoR2H1cJ5VtVEJcvuMZvmoNKLo9adHN4kCzukhaUXY5kDQbbmz7mRccLRZ8rDAqguieZxoHZircQtSGF",
+          "accepted": false,
+          "executionNs": "1795898401383693865",
+          "deadlineNs": "1795898398868389692",
+          "intendedSendOffsetMs": 1500
+        },
+        {
+          "action": 3,
+          "slot": 470192392,
+          "signature": "37n9x2Whr6VMZdT7rrT53sSB94oCXPYZ6cpCR4zCoX8vtL2RXX8mixmK7WQJaz8paujUtrJp9R2RaERz8SqusEG5",
+          "accepted": true,
+          "executionNs": "1795898403109427153",
+          "deadlineNs": "1795898398868389692",
+          "intendedSendOffsetMs": 3300
+        }
+      ]
+    },
+    "contention": {
+      "window_ns": "12000000000",
+      "start": {
+        "slot": 470192445,
+        "signature": "2uMNMUrKx7yA7bpTMac2eWohFjmHnsMXx21EsJM9LunvagL5KeiuxaarYTJZPvsWa2v1ybwGykncTf3FVsBeb7DP",
+        "executionNs": "1795898414677310749",
+        "deadlineNs": "1795898426677310749"
+      },
+      "samples": [
+        {
+          "action": 2,
+          "slot": 470192468,
+          "signature": "4L3Vha3GuiuB8oujhRxXiGYp28kzJm7xW8K62wbgPw2KUbcVursvaMxAS6XSh6zumWFN5LyEu6CLmZGoCJxQTYEL",
+          "accepted": true,
+          "executionNs": "1795898419589236865",
+          "deadlineNs": "1795898426677310749",
+          "intendedSendOffsetMs": -7600
+        },
+        {
+          "action": 3,
+          "slot": 470192467,
+          "signature": "5bnavP94Kt2zzBZCvkfbN47dNfTPbmpqhkJtdPBMaeweg5Ze9KU42br5Ldk6bnn3VjDSWH5PAeszpJE1TUiG5sgx",
+          "accepted": false,
+          "executionNs": "1795898419389243696",
+          "deadlineNs": "1795898426677310749",
+          "intendedSendOffsetMs": -7600
+        },
+        {
+          "action": 2,
+          "slot": 470192468,
+          "signature": "5NoyrNAsTuxQgnNvgutkZQaBSM1myrKik9NQs3Q3KJmaopS33Cx4iqpKToFEiLcdkebyFUbjMcXz8eLWkVaPYteZ",
+          "accepted": true,
+          "executionNs": "1795898419589236865",
+          "deadlineNs": "1795898426677310749",
+          "intendedSendOffsetMs": -7600
+        },
+        {
+          "action": 2,
+          "slot": 470192496,
+          "signature": "MtCtm6THbemp1kN6jchsBWnKKpnhfWy163tejJUyRvUUKYLJVjg9cWWYHy8pT5zG1TeDBcnmWJpaqXmroDcn21m",
+          "accepted": true,
+          "executionNs": "1795898425688911473",
+          "deadlineNs": "1795898426677310749",
+          "intendedSendOffsetMs": -1350
+        },
+        {
+          "action": 3,
+          "slot": 470192496,
+          "signature": "5jNq7QgoqvV5ZjBWSTfi4wwtdYU2PzVfvr5QEPfighfzw7FfC8ixVzZzA8zNWSeJg2pXPD6R1mYuFS1G8aEZbVNj",
+          "accepted": false,
+          "executionNs": "1795898425688911473",
+          "deadlineNs": "1795898426677310749",
+          "intendedSendOffsetMs": -1350
+        },
+        {
+          "action": 2,
+          "slot": 470192496,
+          "signature": "292qsGJ3yxXqDRB2tDmwt7tj5r2QCLCZqvGywnzWhc8r2CkkWBRYTL3TyAVGfznPPDsP2VAacCpCg5Gi36eFQA59",
+          "accepted": true,
+          "executionNs": "1795898425688911473",
+          "deadlineNs": "1795898426677310749",
+          "intendedSendOffsetMs": -1350
+        },
+        {
+          "action": 3,
+          "slot": 470192508,
+          "signature": "3Vg5QAZ91Us5uymLi3Hk9V2qnuwLZj1QGEV2uJKbSFRa5PCrANHWMniTFctwPC1QCgmfq7PVqMDjoFgGN2sc53F",
+          "accepted": true,
+          "executionNs": "1795898428320435736",
+          "deadlineNs": "1795898426677310749",
+          "intendedSendOffsetMs": 1400
+        },
+        {
+          "action": 2,
+          "slot": 470192508,
+          "signature": "4A9s2pdNrXGbAyWyPAE2oXcFzi4Gcf2bZuVXaxYjhrbNAS5jrCAc21WK2DVXiGMKwidjeFG9qirS9Hre1sEhdLGz",
+          "accepted": false,
+          "executionNs": "1795898428320435736",
+          "deadlineNs": "1795898426677310749",
+          "intendedSendOffsetMs": 1400
+        },
+        {
+          "action": 3,
+          "slot": 470192508,
+          "signature": "5Qm9KheDMEgZJdvbjBB3JBG14v25TD4WC6wEF8zVrLcxuTcxnpXcuHmzA3EKUeKMkStMPu2JEaJNBwMgmYwESFNW",
+          "accepted": true,
+          "executionNs": "1795898428320435736",
+          "deadlineNs": "1795898426677310749",
+          "intendedSendOffsetMs": 1400
+        }
+      ]
+    },
+    "actions": {
+      "2": "accept only before deadline",
+      "3": "accept at or after deadline"
+    },
+    "prior_trial": "The first ordinary trial encountered RPC throttling. Three signed attempts had no finalized receipt after expiry."
+  },
+  "phantom_purchase": {
+    "slot": 470194393,
+    "signature": "5XBBjiYdPN61dgxFohaK6g1mEp64uRy468vV3wJMynTpdR62UvPrJZfdokNvvxusrB4BsrHrLHRdaBm84hRG9okV",
+    "quantity": "1",
+    "maxPrincipalLamports": "60000",
+    "firstPositionRentLamports": "659200",
+    "feeLamports": "5000",
+    "finalizedWireMatchesOriginal": true
+  },
+  "phantom_share_claim": {
+    "slot": 470195457,
+    "signature": "63Tfaf8yagJmVydEBncWS7p9NwVLR2UMbPTdDcLNPnjKqu61ctH9p1y8FspM9fxBo2yyeDLxGeVx9nhLEGMHQCKQ",
+    "wholeEarnedLamportsClaimed": "15228",
+    "playerBalanceDelta": "10228",
+    "feeLamports": "5000",
+    "finalizedWireMatchesOriginal": true
+  },
+  "dedicated_scenarios": {
+    "1": [
+      {
+        "kind": "buy",
+        "slot": 470194452,
+        "signature": "5GW8B4SbBQAogQQPNqmgKdUVydxkpVErcMPiu3QeYGFZEyjWnfFM282Yr5uFs1PmkHFr5LvJHQcLkcyh4j8BZ11B",
+        "amount": "60000",
+        "fee": "5000"
+      }
+    ],
+    "3": [
+      {
+        "kind": "buy",
+        "slot": 470194499,
+        "signature": "2hkHMEt2Jxws8FvnzAbJX6J979at7hJWTsaJM4dYK78Mi1C3YenebtAoq4bqRr43VRnL5M8MvCkk1bXUxN29rkBr",
+        "amount": "60000",
+        "fee": "5000"
+      },
+      {
+        "kind": "buy",
+        "slot": 470194509,
+        "signature": "5RGxrY3YGQxytKM6RYUPTiS2KhqA3jvJMVHM3GVyEiQGDcsa25nUSFExxC8ocNZNgP6FZrJvAgziYRPcAd2MeNNm",
+        "amount": "60000",
+        "fee": "5000"
+      },
+      {
+        "kind": "buy",
+        "slot": 470195271,
+        "signature": "3HK6dUBXAhtgUk2Y8BLPbiCuX2qKrSrEyXoatNiugPXPUJUtyo2UiVj5dnMJXUUJLyFzRT52mQm9KMeTTFweDF3n",
+        "amount": "60000",
+        "fee": "5000"
+      },
+      {
+        "kind": "claim",
+        "slot": 470195280,
+        "signature": "W9hX2hkmhsiemn836RJYaWR35BmUf9FZoqybXtuzqK8GzwQripymUZdEXVKz5SrQECREQAaUtq3FSAiPvuf86PY",
+        "amount": "16857",
+        "fee": "5000"
+      },
+      {
+        "kind": "claim",
+        "slot": 470195335,
+        "signature": "2NDCEQ9tp2yAnqdKS4DaohGThA5APXwSqj2mG9dvuCPEEf9nUccFjnvXBu6XvXuQaGEEi91KfcGeTQNqEUUdWXyz",
+        "amount": "3000",
+        "fee": "5000"
+      }
+    ]
+  },
+  "status_recheck": {
+    "finalized_observation_context_slot": 470229293,
+    "unique_signatures": 34,
+    "all_recorded_execution_outcomes_matched": true
+  }
+}

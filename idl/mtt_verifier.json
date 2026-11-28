@@ -1,0 +1,270 @@
+{
+  "address": "HX4oku4EmehVdwRK1kyGT8C9M45We8i4GCwDyZJ8UYEs",
+  "metadata": {
+    "name": "mtt_verifier",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "publish_verdict",
+      "discriminator": [
+        78,
+        90,
+        157,
+        39,
+        123,
+        206,
+        164,
+        58
+      ],
+      "accounts": [
+        {
+          "name": "adjudicator",
+          "writable": true,
+          "signer": true,
+          "address": "Gau2PpXzEh63fxbxZMwp8BE79ci2MByEDRw3BoUw4QWk"
+        },
+        {
+          "name": "case",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  115,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "round"
+              },
+              {
+                "kind": "arg",
+                "path": "attempt"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                35,
+                233,
+                69,
+                223,
+                25,
+                246,
+                242,
+                231,
+                240,
+                64,
+                245,
+                186,
+                13,
+                123,
+                187,
+                21,
+                39,
+                206,
+                65,
+                211,
+                68,
+                168,
+                102,
+                237,
+                175,
+                25,
+                47,
+                59,
+                4,
+                135,
+                125,
+                58
+              ]
+            }
+          }
+        },
+        {
+          "name": "verdict",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  114,
+                  100,
+                  105,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  35,
+                  233,
+                  69,
+                  223,
+                  25,
+                  246,
+                  242,
+                  231,
+                  240,
+                  64,
+                  245,
+                  186,
+                  13,
+                  123,
+                  187,
+                  21,
+                  39,
+                  206,
+                  65,
+                  211,
+                  68,
+                  168,
+                  102,
+                  237,
+                  175,
+                  25,
+                  47,
+                  59,
+                  4,
+                  135,
+                  125,
+                  58
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "round"
+              },
+              {
+                "kind": "arg",
+                "path": "attempt"
+              }
+            ]
+          }
+        },
+        {
+          "name": "alpenclock"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "round",
+          "type": "pubkey"
+        },
+        {
+          "name": "attempt",
+          "type": "u64"
+        },
+        {
+          "name": "outcome",
+          "type": "u8"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Verdict",
+      "discriminator": [
+        169,
+        1,
+        171,
+        69,
+        24,
+        106,
+        66,
+        193
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidCase",
+      "msg": "The account is not an authenticated MTT case"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidRoute",
+      "msg": "This verifier does not serve the case's manual route"
+    },
+    {
+      "code": 6002,
+      "name": "Closed",
+      "msg": "The verdict is outside the eight-day review period"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidOutcome",
+      "msg": "Unknown verdict"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidClock",
+      "msg": "Invalid Testnet execution clock"
+    }
+  ],
+  "types": [
+    {
+      "name": "Verdict",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "producer",
+            "type": "pubkey"
+          },
+          {
+            "name": "core",
+            "type": "pubkey"
+          },
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "attempt",
+            "type": "u64"
+          },
+          {
+            "name": "route",
+            "type": "u8"
+          },
+          {
+            "name": "filed_at",
+            "type": "i64"
+          },
+          {
+            "name": "review_until",
+            "type": "i64"
+          },
+          {
+            "name": "published_at",
+            "type": "i64"
+          },
+          {
+            "name": "outcome",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}

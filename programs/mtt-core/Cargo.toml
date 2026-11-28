@@ -1,0 +1,28 @@
+[package]
+name = "mtt-core"
+edition = "2021"
+version = "0.1.0"
+rust-version = "1.89"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "mtt_core"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+idl-build = ["anchor-lang/idl-build", "mtt-verifier/idl-build"]
+
+[dependencies]
+anchor-lang.workspace = true
+mtt-verifier = { path = "../mtt-verifier", features = ["cpi"] }
+solana-curve25519 = "=2.3.13"
+
+[dev-dependencies]
+num-bigint = "=0.4.8"

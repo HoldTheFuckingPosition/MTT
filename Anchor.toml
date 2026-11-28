@@ -1,0 +1,10 @@
+[toolchain]
+anchor_version = "0.32.1"
+
+[programs.testnet]
+mtt_core = "3RBaUfNigZwCWmGd6TAbaXLn3dW9iGKdxNua9swTU2gh"
+mtt_verifier = "HX4oku4EmehVdwRK1kyGT8C9M45We8i4GCwDyZJ8UYEs"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
