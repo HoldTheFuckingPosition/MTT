@@ -1,71 +1,130 @@
-# Mega Treasury Tussle V1
+# MTT · Mega Treasury Tussle
 
-Mega Treasury Tussle is a SOL jackpot game deployed on **Solana Testnet**. A successful purchase of whole, nontransferable shares puts the buyer on the throne and resets the round deadline. Earlier shares earn a portion of later purchases. A player can lose the full purchase price. This repository contains the on-chain programs, their Anchor interfaces, and a local review suite.
+**One throne. A shit ton of ambition.**
 
-## Programs and custody
+MTT is a blockchain battle royale for one massive jackpot.
 
-| Program | Testnet Program ID | Finalized installation |
-| --- | --- | --- |
-| Game and custody | `3RBaUfNigZwCWmGd6TAbaXLn3dW9iGKdxNua9swTU2gh` | [Slot 470191360](https://explorer.solana.com/tx/ysAJZxEXdF1Tbqkx5e3gPZAnio3L5jfn8PsKGZzdK6gN58oiyKobP2396HQW2vkXPEgpQ1Zxe6xK8aWNPvPebDz?cluster=testnet) |
-| Manual verifier | `HX4oku4EmehVdwRK1kyGT8C9M45We8i4GCwDyZJ8UYEs` | [Slot 470187050](https://explorer.solana.com/tx/4jWgBAzAEZ6zugpGW8hnKPxfTwe8Drdd6pwK6rEYfbEqcmikFFERpKthBKTFq1hkUPfmbYkc3PbF2HFQgMg8Agyi?cluster=testnet) |
+Buy one share with SOL or grab a whole damn stack. You take the throne. The clock resets.
 
-**Game and custody.** The core owns the round jackpot, share reward escrow, funding vault, positions and challenge cases. A normal purchase sends 40% to prior shares, 40% to the jackpot, 5% to the interface, 5% to the team, 4.5% each to the PIV1 and PIV Global recipients, and 1% to the funding vault. The opening purchase sends 80% to the jackpot. An absent or ineligible interface directs its 5% to the team. Testnet uses dedicated integration accounts. The core checks the signed maximum spend and the execution-time deadline. Receiving a share reward, jackpot or case award requires a claim to the recorded recipient. [Core source](programs/mtt-core/src) · [Core IDL](idl/mtt_core.json)
+**If you’re still sitting there when the clock hits zero, you claim the entire jackpot for yourself.**
 
-**Manual verifier.** During a filed challenge's eight-day review, the adjudicator can publish a rejected, upheld or indeterminate verdict. The verifier binds the verdict to the core, round, expiration attempt, route and review window. The core authenticates that record and applies the payout rules. A missing timely verdict takes the timeout path. An upheld challenge allows the same round to resume after a 24-hour cooldown. The next valid buy starts its timer. The verifier crate supplies the shared case header and verdict layout to both programs through a local Cargo dependency. [Verifier and shared types](programs/mtt-verifier/src/lib.rs) · [Settlement logic](programs/mtt-core/src/dispute.rs) · [Verifier IDL](idl/mtt_verifier.json)
+Somebody kicks you off? **They pay you for the privilege.** You get a cut of their bet and every bet that follows. The more shares you hold, the bigger your cut.
 
-| Authority | Testnet public key | Scope |
-| --- | --- | --- |
-| Founder | `8xavSWRWPUcbBYLfgWNSaW24QXqC7js8Vqb38sPeVVLh` | Initializes the integration recipients, activates the next verdict route and selects an eligible successor core for future rounds. |
-| Manual adjudicator | `Gau2PpXzEh63fxbxZMwp8BE79ci2MByEDRw3BoUw4QWk` | Signs a case-specific verdict during the review window. The core controls the escrow and its recipients. |
-| Core upgrade authority | `2iMUp82hapeAyGVjSJmhXKeKY8Haq9ge8xvyaCFQqKSM` | Can replace the core bytecode, including the rules governing custody. |
-| Verifier upgrade authority | `BjiUDoKExqm55Cbd64BvEP63HV9hT49HqgncPdFCn3Vj` | Can replace the verdict producer at the same Program ID. Its records can affect the core's settlement decisions. |
+## Bigger pot. Less time. Worse decisions.
 
-## Build, test and verify
+At Step 1, the rest of the world has 18 hours to kick you off. At Step 14, they get 12 fucking seconds. You can win at any step.
 
-The reference build used Linux x86-64, host Rust/Cargo 1.97.1, Anchor CLI 0.32.1, Agave CLI 4.2.0 (bundled `cargo-build-sbf` 4.1.0), platform-tools v1.54 (SBF Rust 1.89.0), and Python 3.12. The build script targets sBPF v3 and uses the workspace lockfile. Install the pinned Agave release and put its `bin` directory on your PATH. With Rustup and Anchor Version Manager installed, the commands below set up the other tools. [Agave release](https://github.com/anza-xyz/agave/releases/tag/v4.2.0) · [Anchor Version Manager](https://www.anchor-lang.com/docs/references/avm) · [Platform tools](https://github.com/anza-xyz/platform-tools/releases/tag/v1.54)
+![MTT jackpot pyramid. The timer drops from 18 hours to 12 seconds across 14 steps.](docs/mtt/steps.svg)
 
-```sh
-git clone https://github.com/HoldTheFuckingPosition/MTT.git
-cd MTT
-rustup toolchain install 1.97.1 --profile minimal
-avm install 0.32.1
-avm use 0.32.1
-cargo build-sbf --version
-./scripts/build.sh
-python3 -m pip install --target target/review-python -r tests/requirements.txt
-export PYTHONPATH="$PWD/target/review-python"
-./scripts/test.sh
-python3 scripts/verify_testnet.py --elf-dir target/deploy
-```
+*Jackpots are estimates for a round starting from zero. Share sales set the pace. Donations and SOL from the funding vault can make the pot bigger without taking a second off the clock.*
 
-The build emits `target/deploy/mtt_core.so` and `mtt_verifier.so` and regenerates both IDLs. It also builds the route-v2 verifier and a successor core for local compatibility tests. The verifier on Testnet was installed with its default route-1 build. The final command reads the public Testnet RPC. It authenticates the cluster, original loader transactions, canonical ProgramData accounts, retained authorities and active executable bytes. It reports a difference if a subsequent upgrade changes the deployed version. [Verification script](scripts/verify_testnet.py)
+<details>
+<summary>All 14 steps in plain text</summary>
 
-## Source and binary provenance
+| Step | Price per share (SOL) | Jackpot (≈ SOL) | Time to dethrone you |
+| ---: | ---: | ---: | ---: |
+| 1 | 0.00006 | 0–50 | **18 h** |
+| 2 | 0.00012 | 50–250 | **15 h** |
+| 3 | 0.0003 | 250–500 | **12 h** |
+| 4 | 0.00048 | 500–2,500 | **9 h** |
+| 5 | 0.00072 | 2,500–5,000 | **6 h** |
+| 6 | 0.0009 | 5,000–25,000 | **3 h** |
+| 7 | 0.0012 | 25,000–50,000 | **1 h** |
+| 8 | 0.0015 | 50,000–250,000 | **30 min** |
+| 9 | 0.0018 | 250,000–500,000 | **15 min** |
+| 10 | 0.0024 | 500,000–2,500,000 | **5 min** |
+| 11 | 0.003 | 2,500,000–5,000,000 | **1 min** |
+| 12 | 0.006 | 5,000,000–25,000,000 | **30 s** |
+| 13 | 0.006 | 25,000,000–50,000,000 | **21 s** |
+| 14 | 0.006 | 50,000,000+ | **12 s** |
 
-The verifier was installed on **2026-11-28 at 20:20:50 UTC** and the core at **20:36:20 UTC**. Both came from a working directory before its first Git commit. The handoff cited `1ba728d1227c835344ab8a5100b1d7858af05cff`, the private workspace's **20:54:03 UTC** snapshot. Neither installation records a contemporaneous Git revision. The association between source and deployment is established by rebuilding and comparing the bytes.
+</details>
 
-The published `programs/` directory has exactly the same Git tree as that snapshot. The root Cargo manifests and lockfile, Rust toolchain pin, successor fixture crate and generated IDLs also match. The public revision has separate history, portable build and test scripts, local simulator fixtures, review documentation, and selected public-chain evidence. Operational services, signing material and private site configuration are outside this source export.
+## A perfectly reasonable game for completely unreasonable people.
 
-```sh
-git rev-parse HEAD:programs   # c8f5b08c164db418364a2310646f09ffc07cf59b
-git rev-parse HEAD:Cargo.lock # c909ed78161bf806c08ac5b2bfe7df362fd0b74d
-sha256sum target/deploy/mtt_core.so target/deploy/mtt_verifier.so
-git diff --exit-code -- idl
-```
+Early on, you want a packed house. Shares are cheap. The longer everyone fights over that jackpot, the more your shares collect.
 
-| Deployed default build | ELF bytes | SHA-256 of the clean build and installed ELF |
-| --- | ---: | --- |
-| Core | 436,016 | `f91d8bbea5384235a9386d988184ab9b06fa62582a8a0010c90e7083bfebddd1` |
-| Verifier | 179,688 | `d5da423a626a26e379702d72fc4adf58798e97416d428842498918b424b2252c` |
+Then you’re on the throne with twelve seconds left, praying the entire fucking internet can sit still.
 
-The verifier's allocation contains 32 trailing zero bytes. The verifier check compares the complete ELF and validates those bytes separately. The core occupies its entire allocation. [Recorded deployment identities](evidence/testnet-deployments.json) · [Finalized byte comparison](evidence/testnet-verification.json)
+**You don’t have to be the richest bastard in the room. Just the last one to buy.**
 
-## Qualification at publication
+<details>
+<summary><strong>What could 100 shares earn?</strong></summary>
 
-| Location | Status | Evidence |
-| --- | --- | --- |
-| Local Rust and LiteSVM | Passed | Eight Rust tests and 18 runtime tests. Coverage includes all 14 price steps, atomic rejection, exact-rational reward checks, funding caps, deadline equality, registered restart recovery, dispute outcomes and timeout, resumption, verifier compatibility and historical claims. [Runtime tests](tests) |
-| Finalized Testnet transactions | Passed | Integration contribution and seed, purchase splits, share claims, Phantom buy and claim, and one- and three-player scenarios. Sixteen finalized attempts exercised both sides of 12-second native deadlines under ordinary and shared-account traffic. Three signed attempts in an earlier throttled trial had no finalized receipt. [Public signatures and results](evidence/testnet-gameplay.json) |
-| Real-time Testnet qualification | Pending as of 2026-11-28 | Uncontested jackpot payout, a verifier upgrade with a case open, two eight-day case reviews, and adjudicated round resumption. The status here is a publication snapshot. |
+You buy **100 shares for 0.006 SOL** at Step 1. You never buy again. Somebody else wins the jackpot.
 
-The local simulator runs the actual compiled programs. For the two fixed founder and adjudicator identities it models the signer flags inside LiteSVM and checks all other required signatures. Ordinary player transactions use newly generated in-memory keypairs and full signature verification. These local authority calls establish program behavior under a controlled clock. Testnet transaction signatures are listed separately. [Local harness](tests/runtime.py)
+Once shares are in play, 40% of each buy goes into the jackpot. Another 40% is split across the shares already out there, including yours.
+
+| In one simulated round | Your rewards so far (SOL) |
+| --- | ---: |
+| Step 1, one more buy | 0.0000024 |
+| Step 2 | 0.0017645 |
+| Step 3 | 0.0070382 |
+| Step 7 | 0.0768704 |
+
+If the round dies after just one more buy, you lose almost your entire stake. By Step 7 in this example, your shares alone have earned over 0.076 SOL. Subtract your 0.006 SOL stake, position cost and network fees to see where you stand.
+
+You buy after 999,900 shares have sold. Later orders are 1,000 shares each, trimmed to fit at step boundaries. Each row shows your gross rewards after one such order in that step. Figures are rounded. Change the buys and you change the results.
+
+Shares last one round. You can’t sell or transfer them. You can still claim the rewards after the round ends.
+
+</details>
+
+## Fuck cheaters.
+
+**You bought last. The round was clean. You win the whole fucking jackpot.**
+
+[We’ve seen this shit in other games.](https://shayan.es/assets/papers/2019-sok-transparent-dishonesty.pdf#page=8) Some cheating motherfucker grabs the throne, then spams the network so nobody else can buy before the clock runs out.
+
+From **Step 7** on, you can challenge the result. We check the evidence. **Did the spam actually stop other players from buying?**
+
+If it did, the round can reopen. Same jackpot. Empty throne.
+
+**If it didn’t, the last buyer wins.**
+
+<details>
+<summary><strong>When the clock hits zero</strong></summary>
+
+Your buy has to land on Solana before zero. The last share in your order sets the timer.
+
+At zero, buying stops. You normally have **24 hours** to challenge the result. A network restart can extend that window. If nobody files a challenge, the last buyer can claim the jackpot once the round is finalized.
+
+A network failure that blocked play qualifies at any step. From Step 7 onward, severe congestion that blocked play also qualifies. One failed transaction alone doesn’t prove the network was down.
+
+You need evidence and a **10 SOL bond** to file. A human adjudicator reviews the evidence. We plan to use [UMA](https://docs.uma.xyz/protocol-overview/how-does-umas-oracle-work) for dispute resolution in a future version.
+
+The review period lasts eight days, followed by a 24-hour cooldown.
+
+- **Upheld.** The challenger gets the bond back and up to 5 SOL from the available bonus reserve. Everyone keeps their shares. The next buy after reopening takes the throne and restarts the clock.
+- **Rejected.** The last buyer wins the jackpot and the challenger’s 10 SOL.
+- **Inconclusive or no timely verdict.** The last buyer wins the jackpot. The challenger gets the bond back.
+
+</details>
+
+## Fuck referral links. Run the whole damn site.
+
+Anyone can build a website for MTT. Same game. Same jackpot. Set up your commission wallet and you get **5% of every buy through your site**.
+
+One player buys ten times? Ten commissions. Next round? Same deal. Ten years from now? If they’re still buying through your site under these rules, you’re still getting your cut.
+
+Keep it. Give some back to your players. Your call.
+
+MTT doesn’t tag players with a referral code. If they switch sites, the commission goes with them. **Give them a reason to come back.**
+
+We plan to publish the tools and a step-by-step guide to building your own MTT site.
+
+## Part of the HTFP ecosystem.
+
+MTT is one of the games we’re building on Solana. Each bet sets aside SOL for [PIV1](https://github.com/HoldTheFuckingPosition/PIV1) and [PIV Global](https://github.com/HoldTheFuckingPosition/MTT/blob/84521d8efb146704ee730424836cd39cd646b447/programs/mtt-core/src/math.rs#L88-L103). These Perpetual Income Vaults are designed to fund the [HTFP Project](https://github.com/HoldTheFuckingPosition?tab=repositories) with staking rewards.
+
+We’re building this to work both ways. **PIV Global will send part of its staking rewards back to MTT.**
+
+## Don’t take our fucking word for it.
+
+The code is public. [Read it on GitHub](https://github.com/HoldTheFuckingPosition/MTT/tree/main/programs) · [Follow the SOL](https://explorer.solana.com/address/3RBaUfNigZwCWmGd6TAbaXLn3dW9iGKdxNua9swTU2gh?cluster=testnet) · [Check the challenge rules](https://github.com/HoldTheFuckingPosition/MTT/blob/main/programs/mtt-core/src/dispute.rs)
+
+## May the last motherfucker standing win.
+
+MTT is gambling. You can lose your entire stake. Network fees and the cost of opening your position each round are extra.
+
+**Keep your rent money out of this. Risk only what you can afford to lose.**
